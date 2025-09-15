@@ -1,0 +1,398 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>UCR Skin Care - ABA KHQR Checkout</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Comic+Neue:wght@700&family=Playfair+Display&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: "Comic Neue", "Montserrat", sans-serif;
+    }
+    .font-playfair {
+      font-family: "Playfair Display", serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .flying-img {
+      position: fixed;
+      z-index: 1000;
+      pointer-events: none;
+      transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+    }
+    .clip-triangle {
+      clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    }
+  </style>
+</head>
+<body class="bg-pink-50 min-h-screen p-5 sm:p-8 relative">
+  
+ 
+  <div class="flex justify-center mb-6">
+    <div class="flex items-center gap-3 bg-white px-6 py-3 rounded-full shadow-lg border-2 border-pink-200">
+      <i class="fas fa-spa text-pink-400 text-3xl animate-pulse"></i>
+      <h1 class="text-2xl sm:text-3xl font-bold text-pink-500 tracking-wide">
+        UCR <span class="text-pink-600">Skin Care</span> ✨
+      </h1>
+    </div>
+  </div>
+
+   
+  <header class="flex justify-between items-center mb-10">
+    <button class="p-3 bg-white rounded-full shadow hover:bg-pink-100 transition">
+      <i class="fas fa-heart text-xl text-pink-400"></i>
+    </button>
+    <button id="cartBtn" class="relative p-3 bg-pink-300 text-white rounded-full shadow-lg hover:bg-pink-400 transition">
+      <i class="fas fa-shopping-basket text-lg"></i>
+      <span id="cartCount" class="absolute -top-1 -right-1 bg-red-400 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center shadow animate-bounce">0</span>
+    </button>
+  </header>
+
+ 
+  <section class="mb-6 text-center">
+    <h1 class="font-playfair text-4xl sm:text-5xl font-bold text-pink-600">✨ Explore ✨</h1>
+    <h2 class="font-playfair text-2xl sm:text-3xl text-pink-400">All Cute Products 💖</h2>
+  </section>
+
+ 
+  <section class="flex gap-4 mb-8">
+    <input type="text" id="searchInput" placeholder="🔍 Search for something cute..." class="flex-grow h-14 sm:h-16 px-4 rounded-full border border-pink-200 bg-white focus:ring-2 focus:ring-pink-400 outline-none shadow-sm"/>
+  </section>
+
+ 
+  <nav id="categoryBtns" class="flex gap-3 overflow-x-auto no-scrollbar pb-4 mb-8">
+    <button data-category="all" class="category-btn active px-6 py-2 rounded-full bg-pink-400 text-white font-medium shadow hover:bg-pink-500 transition">🌸 All</button>
+    <button data-category="face" class="category-btn px-6 py-2 rounded-full bg-pink-100 text-pink-600 font-medium hover:bg-pink-200 transition">Face</button>
+    <button data-category="skin" class="category-btn px-6 py-2 rounded-full bg-pink-100 text-pink-600 font-medium hover:bg-pink-200 transition">Skin</button>
+    <button data-category="Libstick" class="category-btn px-6 py-2 rounded-full bg-pink-100 text-pink-600 font-medium hover:bg-pink-200 transition">Libstick</button>
+  </nav>
+
+ 
+  <section id="productGrid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <article class="product-card bg-white rounded-2xl p-4 flex flex-col items-center text-center shadow-md border border-pink-100 hover:shadow-lg transition" data-category="face" data-name="TFP Cream" data-price="15.00">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMblHrrn64_N_T5ho3ixD61YI9P3EkmmcT9w&s" alt="TFP Cream" class="product-img mb-4 w-28 h-28 object-contain rounded-2xl"/>
+      <h3 class="text-base font-bold text-pink-600 mb-1">TFP Cream</h3>
+      <p class="font-bold text-gray-700">$15.00</p>
+      <button class="add-to-cart mt-3 px-2 py-1 text-sm bg-pink-400 text-white rounded-full shadow hover:bg-pink-500 transition">Add to Cart 💖</button>
+    </article>
+
+    <article class="product-card bg-white rounded-2xl p-4 flex flex-col items-center text-center shadow-md border border-pink-100 hover:shadow-lg transition" data-category="skin" data-name="Lotion Miss Sun flower" data-price="50.50">
+      <img src="https://i.ebayimg.com/images/g/ur4AAOSwnghla~LZ/s-l1200.jpg" alt="Lotion Miss Sun flower" class="product-img mb-4 w-28 h-28 object-contain rounded-2xl"/>
+      <h3 class="text-base font-bold text-pink-600 mb-1">Lotion Miss Sun flower</h3>
+      <p class="font-bold text-gray-700">$50.50</p>
+      <button class="add-to-cart mt-3 px-2 py-1 text-sm bg-pink-400 text-white rounded-full shadow hover:bg-pink-500 transition">Add to Cart 💕</button>
+    </article>
+
+    <article class="product-card bg-white rounded-2xl p-4 flex flex-col items-center text-center shadow-md border border-pink-100 hover:shadow-lg transition" data-category="Libstick" data-name="3CE" data-price="50.50">
+      <img src="https://www.ubuy.com.kh/productimg/?image=aHR0cHM6Ly9tLm1lZGlhLWFtYXpvbi5jb20vaW1hZ2VzL0kvMzFNa2szRnYzbkwuX1NMMTA4MF8uanBn.jpg" alt="3CE" class="product-img mb-4 w-28 h-28 object-contain rounded-2xl"/>
+      <h3 class="text-base font-bold text-pink-600 mb-1">3CE</h3>
+      <p class="font-bold text-gray-700">$50.50</p>
+      <button class="add-to-cart mt-3 px-2 py-1 text-sm bg-pink-400 text-white rounded-full shadow hover:bg-pink-500 transition">Add to Cart 💕</button>
+    </article>
+
+  </section>
+
+ 
+  <div id="cartDrawer" class="fixed top-0 right-0 w-96 h-full bg-pink-50 shadow-lg transform translate-x-full transition-transform duration-300 p-5 flex flex-col border-l-4 border-pink-300">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-2xl font-bold text-pink-600">🛒 Your Cute Cart</h2>
+      <button id="closeCart" class="text-pink-400 hover:text-pink-600 text-2xl leading-none">&times;</button>
+    </div>
+    <ul id="cartItems" class="flex-grow space-y-3 overflow-y-auto"></ul>
+    <div class="border-t pt-4 mt-4 space-y-2 text-lg">
+      <p class="flex justify-between text-gray-700"><span>Subtotal:</span> <span id="cartSubtotal">$0.00</span></p>
+      <p class="flex justify-between text-green-600"><span>Discount:</span> <span id="cartDiscount">-$0.00</span></p>
+      <p class="flex justify-between font-bold text-xl text-pink-600"><span>Total:</span> <span id="cartTotal">$0.00</span></p>
+      <button id="checkoutBtn" class="mt-4 w-full py-3 bg-pink-500 text-white rounded-full shadow hover:bg-pink-600">Checkout 🎀</button>
+    </div>
+  </div>
+
+ 
+  <div id="khqrModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white max-w-sm w-full mx-4 rounded-2xl shadow-2xl overflow-hidden relative animate-fadeIn">
+      <header class="flex items-center justify-between px-4 py-3 border-b border-gray-200">
+        <button onclick="closeModal()" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-200 text-gray-600 hover:bg-gray-300">
+          <i class="fas fa-times"></i>
+        </button>
+        <h1 class="text-lg font-bold text-[#1f2d3d]">ABA KHQR</h1>
+        <div class="flex items-center space-x-2">
+          <svg id="loadingIcon" class="animate-spin h-6 w-6 text-cyan-400" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" fill="currentColor"></path>
+          </svg>
+          <span id="timer" class="font-bold text-[#1f2d3d] text-sm">02:00</span>
+        </div>
+      </header>
+      <div class="p-6">
+        <div class="bg-[#d91818] relative rounded-lg py-2 text-center mb-4">
+          <span class="text-white text-sm font-extrabold tracking-widest">KHQR</span>
+          <div class="absolute right-0 bottom-0 w-5 h-5 bg-white clip-triangle"></div>
+        </div>
+        <p class="text-[#1f2d3d] text-sm font-semibold mb-1 text-center">UCR Skin Care</p>
+        <div class="flex justify-center items-baseline space-x-1 mb-4">
+          <span id="qrAmount" class="text-[#1f2d3d] font-extrabold text-2xl">0.00</span>
+          <span class="text-[#1f2d3d] text-sm">USD</span>
+        </div>
+        <div class="flex justify-center mb-3">
+          <div id="qrcode" class="w-40 h-40"></div>
+        </div>
+        <p id="expiredMsg" class="hidden text-center text-red-500 font-semibold mt-2">⚠️ QR Code Expired</p>
+        <p class="mt-4 text-center text-gray-500 text-xs leading-snug">
+          Scan with any mobile banking app<br/>that supports KHQR
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+    function tlv(id, value) {
+      const encoder = new TextEncoder();
+      const len = encoder.encode(String(value)).length;
+      return id + String(len).padStart(2, "0") + String(value);
+    }
+    
+    function crc16ccitt(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= (str.charCodeAt(i) & 0xFF) << 8;
+        for (let j = 0; j < 8; j++) {
+          crc = (crc & 0x8000)
+            ? ((crc << 1) ^ 0x1021) & 0xFFFF
+            : (crc << 1) & 0xFFFF;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+    
+    function buildKHQRString({
+      merchantGuid,
+      amount,
+      ref,
+      merchantName = "UCR Skin Care",
+      merchantCity = "Phnom Penh",
+      currencyNumeric = "840",  
+      country = "KH",
+      mcc = "7298",
+      dynamic = false
+    } = {}) {
+      if (!merchantGuid) throw new Error("merchantGuid required!");
+    
+      const parts = [];
+      parts.push(tlv("00", "01"));                  
+      parts.push(tlv("01", dynamic ? "12" : "11"));  
+    
+      const mai = tlv("00", merchantGuid);
+      parts.push(tlv("29", mai));
+      parts.push(tlv("52", mcc));
+      parts.push(tlv("53", currencyNumeric));
+      if (amount != null) parts.push(tlv("54", Number(amount).toFixed(2)));
+      parts.push(tlv("58", country));
+      parts.push(tlv("59", merchantName.slice(0,25)));
+      parts.push(tlv("60", merchantCity.slice(0,15)));
+    
+      if (ref) {
+        const add = tlv("05", String(ref));
+        parts.push(tlv("62", add));
+      }
+    
+      let payload = parts.join("");
+      payload += "6304";
+      const crc = crc16ccitt(payload);
+      return payload + crc;
+    }
+    
+    function generateAndShowKHQR(qrcodeDivElement, amount) {
+      const merchantGuid = "YOUR_REAL_ABA_GUID";  
+      const ref = "Order#" + Date.now();
+      const khqrString = buildKHQRString({
+        merchantGuid,
+        amount,
+        ref,
+        merchantName: "UCR Skin Care",
+        merchantCity: "Phnom Penh",
+        currencyNumeric: "840",
+        mcc: "7298"
+      });
+    
+      qrcodeDivElement.innerHTML = "";
+      new QRCode(qrcodeDivElement, {
+        text: khqrString,
+        width: 160,
+        height: 160,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    
+      return khqrString;
+    }
+    
+  
+    const cartBtn = document.getElementById("cartBtn");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartCount = document.getElementById("cartCount");
+    const cartItems = document.getElementById("cartItems");
+    const cartSubtotal = document.getElementById("cartSubtotal");
+    const cartDiscount = document.getElementById("cartDiscount");
+    const cartTotal = document.getElementById("cartTotal");
+    const closeCart = document.getElementById("closeCart");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    
+    let cart = [];
+    let discount = 0;
+    
+    cartBtn.addEventListener("click", () => cartDrawer.classList.remove("translate-x-full"));
+    closeCart.addEventListener("click", () => cartDrawer.classList.add("translate-x-full"));
+    
+    document.querySelectorAll(".add-to-cart").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const product = btn.closest(".product-card");
+        const name = product.dataset.name;
+        const price = parseFloat(product.dataset.price);
+        const img = product.querySelector(".product-img");
+    
+        flyToCart(img);
+    
+        const existing = cart.find((item) => item.name === name);
+        if (existing) existing.qty++;
+        else cart.push({ name, price, qty: 1 });
+        updateCart();
+      });
+    });
+    
+    function updateCart() {
+      let totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartCount.textContent = totalQty;
+      cartItems.innerHTML = "";
+      let subtotal = 0;
+      cart.forEach((item) => {
+        subtotal += item.price * item.qty;
+        const li = document.createElement("li");
+        li.className = "flex justify-between items-center bg-pink-100 p-2 rounded-lg shadow";
+        li.innerHTML = `
+          <div>
+            <span class="font-medium text-pink-600">${item.name}</span>
+            <div class="flex items-center gap-2 mt-1">
+              <button class="decrease bg-red-400 text-white px-2 rounded-full">-</button>
+              <span class="text-gray-700">${item.qty}</span>
+              <button class="increase bg-green-400 text-white px-2 rounded-full">+</button>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="block text-gray-700">$${(item.price * item.qty).toFixed(2)}</span>
+          </div>
+        `;
+        li.querySelector(".decrease").addEventListener("click", () => {
+          if (item.qty > 1) item.qty--;
+          else cart = cart.filter((i) => i.name !== item.name);
+          updateCart();
+        });
+        li.querySelector(".increase").addEventListener("click", () => { item.qty++; updateCart(); });
+        cartItems.appendChild(li);
+      });
+      cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+      let discountValue = (subtotal * discount) / 100;
+      cartDiscount.textContent = `-$${discountValue.toFixed(2)}`;
+      let total = subtotal - discountValue;
+      cartTotal.textContent = `$${total.toFixed(2)}`;
+    }
+    
+    function flyToCart(img) {
+      const cartIcon = cartBtn.getBoundingClientRect();
+      const imgRect = img.getBoundingClientRect();
+      const flyingImg = img.cloneNode(true);
+      flyingImg.classList.add("flying-img");
+      flyingImg.style.left = imgRect.left + "px";
+      flyingImg.style.top = imgRect.top + "px";
+      flyingImg.style.width = imgRect.width + "px";
+      flyingImg.style.height = imgRect.height + "px";
+      document.body.appendChild(flyingImg);
+      requestAnimationFrame(() => {
+        flyingImg.style.transform = `translate(${cartIcon.left - imgRect.left}px, ${cartIcon.top - imgRect.top}px) scale(0.2)`;
+        flyingImg.style.opacity = "0";
+      });
+      setTimeout(() => flyingImg.remove(), 1000);
+    }
+    
+    let timer, timeLeft;
+    function openModal(amount) {
+      document.getElementById("khqrModal").classList.remove("hidden");
+      document.getElementById("qrAmount").textContent = amount.toFixed(2);
+      startTimer(amount);
+    }
+    function closeModal() {
+      document.getElementById("khqrModal").classList.add("hidden");
+      clearInterval(timer);
+    }
+    function startTimer(amount) {
+      timeLeft = 120;
+      const timerEl = document.getElementById("timer");
+      const expiredMsg = document.getElementById("expiredMsg");
+      const qrcodeDiv = document.getElementById("qrcode");
+      const loadingIcon = document.getElementById("loadingIcon");
+      expiredMsg.classList.add("hidden");
+      qrcodeDiv.innerHTML = "";
+    
+      generateAndShowKHQR(qrcodeDiv, amount);
+    
+      timer = setInterval(() => {
+        let minutes = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        let seconds = String(timeLeft % 60).padStart(2, '0');
+        timerEl.textContent = `${minutes}:${seconds}`;
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          qrcodeDiv.innerHTML = "";
+          loadingIcon.classList.add("hidden");
+          expiredMsg.classList.remove("hidden");
+        }
+        timeLeft--;
+      }, 1000);
+    }
+    
+    checkoutBtn.addEventListener("click", () => {
+      const total = parseFloat(cartTotal.textContent.replace('$',''));
+      if (total > 0) openModal(total);
+      else alert("Your cart is empty 💔");
+    });
+    
+    const searchInput = document.getElementById("searchInput");
+    const productCards = document.querySelectorAll(".product-card");
+    searchInput.addEventListener("input", () => {
+      const searchValue = searchInput.value.toLowerCase();
+      productCards.forEach((card) => {
+        const name = card.dataset.name.toLowerCase();
+        card.classList.toggle("hidden", !name.includes(searchValue));
+      });
+    });
+    
+   
+    const categoryBtns = document.querySelectorAll("#categoryBtns .category-btn");
+    
+    categoryBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        
+        categoryBtns.forEach(b => {
+          b.classList.remove("bg-pink-400","text-white");
+          b.classList.add("bg-pink-100","text-pink-600");
+        });
+        btn.classList.add("bg-pink-400","text-white");
+        btn.classList.remove("bg-pink-100","text-pink-600");
+    
+      
+        const cat = btn.dataset.category.toLowerCase(); 
+        productCards.forEach(card => {
+          const cardCat = card.dataset.category.toLowerCase();
+          card.classList.toggle("hidden", cat !== "all" && cardCat !== cat);
+        });
+      });
+    });
+    </script>
+    
+    
+</body>
+</html>
